@@ -1713,8 +1713,14 @@
     function insertStockTemplate() {
       const ta = document.getElementById('stockLinesTextarea');
       if (ta) {
-        ta.value = "ชื่อบัญชี 1\nexample1@mail.com\nรหัสผ่าน1234\nรหัสสองชั้น2FA\nhttps://facebook.com/profile1\n---\nชื่อบัญชี 2\nexample2@mail.com\nรหัสผ่านเดียว1234\nรหัสสองชั้น2FA\nhttps://facebook.com/profile2";
+        ta.value = `ชื่อบัญชี 1\nexample@mail.com\npass1234\n2FA-CODE-1111\nhttps://facebook.com/profile1\n---\nชื่อบัญชี 2\nuser2@mail.com\nsamepass123\n2FA-CODE-2222\nhttps://facebook.com/profile2`;
       }
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategories();
+      renderProducts();
     }
 
     function renderCategories() {
@@ -1729,64 +1735,88 @@
       bar.innerHTML = allBtn + catBtns;
     }
 
-    function selectCategory(catId) {
-      state.selectedCategory = catId;
-      renderCategories();
-      renderProducts();
-    }
-
     function renderProducts() {
-      const grid = document.getElementById('productsGrid');
       const loading = document.getElementById('productsLoading');
       if (loading) loading.classList.add('hidden');
+      const grid = document.getElementById('productsGrid');
       if (!grid) return;
 
       const keyword = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       const filtered = state.products.filter(p => {
-        const matchCat = state.selectedCategory === 'ALL' || p.categoryId === state.selectedCategory;
-        const matchKey = !keyword || p.name.toLowerCase().includes(keyword) || (p.description || '').toLowerCase().includes(keyword);
-        return matchCat && matchKey;
+        const matchCat = state.selectedCategory === 'ALL' || String(p.categoryId) === String(state.selectedCategory);
+        const matchKw = !keyword || String(p.name).toLowerCase().includes(keyword) || String(p.description || '').toLowerCase().includes(keyword);
+        return matchCat && matchKw;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full pastel-box rounded-3xl p-8 text-center text-xs text-[#001166]/70">ไม่พบสินค้าที่ค้นหา</div>`;
+        grid.innerHTML = `<div class="col-span-full pastel-box rounded-3xl p-8 text-center text-xs text-[#001166]/65">ไม่พบสินค้าที่ค้นหา</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(p => `
         <div class="pastel-box rounded-[26px] p-4 flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
-            <div class="relative w-full h-40 rounded-2xl overflow-hidden border border-[#001166]/20 bg-[#FDF9F2]">
+            <div class="relative rounded-2xl overflow-hidden border border-[#001166]/20 bg-white aspect-square">
               <img src="${p.imageUrl || state.settings.logoUrl}" alt="${p.name}" class="w-full h-full object-cover" />
-              <span class="absolute top-2 right-2 bg-[#001166] text-[#FDF9F2] text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+              <span class="absolute top-2 right-2 bg-[#001166] text-[#FDF9F2] text-[10px] font-semibold px-2.5 py-1 rounded-full">
                 คงเหลือ ${p.stock} ชิ้น
               </span>
             </div>
             <div>
-              <h3 class="font-cute font-bold text-base text-[#001166]">${p.name}</h3>
-              <p class="text-[11px] text-[#001166]/70 line-clamp-2 mt-0.5">${p.description || 'บัญชีพร้อมใช้งาน จัดส่งอัตโนมัติทันที'}</p>
+              <h3 class="font-cute font-bold text-base text-[#001166] leading-snug">${p.name}</h3>
+              <p class="text-[11px] text-[#001166]/70 mt-0.5 line-clamp-2">${p.description || 'พร้อมจัดส่งอัตโนมัติทันที'}</p>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-[#001166]/15">
+
+          <div class="flex items-center justify-between pt-2 border-t border-[#001166]/15 gap-2">
             <div class="font-bold text-lg text-[#001166]">${Number(p.price).toFixed(0)} <span class="text-xs font-normal">บาท</span></div>
-            <button onclick="addToCart('${p.id}')" ${p.stock <= 0 ? 'disabled' : ''} class="${p.stock > 0 ? 'btn-primary' : 'bg-gray-300 text-gray-500 cursor-not-allowed'} px-4 py-2 rounded-full text-xs font-semibold">
-              ${p.stock > 0 ? '+ ใส่ตะกร้า' : 'สินค้าหมด'}
-            </button>
+            ${p.stock <= 0 ? `
+              <button disabled class="bg-gray-300 text-gray-500 cursor-not-allowed px-4 py-2 rounded-full text-xs font-semibold">สินค้าหมด</button>
+            ` : (() => {
+              const inCart = state.cart.find(c => c.productId === p.id);
+              const qty = inCart ? inCart.qty : 0;
+              if (qty === 0) {
+                return `<button onclick="addToCart('${p.id}')" class="btn-primary px-4 py-2 rounded-full text-xs font-semibold">+ ใส่ตะกร้า</button>`;
+              }
+              return `
+                <div class="flex items-center gap-1.5 bg-[#FDF9F2] border border-[#001166]/35 rounded-full p-1">
+                  <button onclick="changeProductQty('${p.id}', -1)" class="w-7 h-7 rounded-full btn-outline font-bold text-sm flex items-center justify-center">-</button>
+                  <span class="px-2 text-xs font-bold text-[#001166]">${qty}</span>
+                  <button onclick="changeProductQty('${p.id}', 1)" class="w-7 h-7 rounded-full btn-primary font-bold text-sm flex items-center justify-center">+</button>
+                </div>
+              `;
+            })()}
           </div>
         </div>
       `).join('');
     }
 
+    function changeProductQty(productId, delta) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const idx = state.cart.findIndex(c => c.productId === productId);
+      if (idx === -1 && delta > 0) {
+        if (prod.stock > 0) {
+          state.cart.push({ productId: prod.id, name: prod.name, price: prod.price, qty: 1 });
+        }
+      } else if (idx !== -1) {
+        const nextQty = state.cart[idx].qty + delta;
+        if (nextQty <= 0) {
+          state.cart.splice(idx, 1);
+        } else if (nextQty <= prod.stock) {
+          state.cart[idx].qty = nextQty;
+        } else {
+          Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: `มีสต็อกสูงสุด ${prod.stock} ชิ้น`, showConfirmButton: false, timer: 1300 });
+        }
+      }
+      updateCartBadge();
+      renderProducts();
+    }
+
     function addToCart(productId) {
       const prod = state.products.find(p => p.id === productId);
       if (!prod || prod.stock <= 0) return;
-      const existing = state.cart.find(c => c.productId === productId);
-      if (existing) {
-        if (existing.qty < prod.stock) existing.qty += 1;
-      } else {
-        state.cart.push({ productId: prod.id, name: prod.name, price: prod.price, qty: 1 });
-      }
-      updateCartBadge();
+      changeProductQty(productId, 1);
       Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `เพิ่ม "${prod.name}" ลงตะกร้าแล้ว`, showConfirmButton: false, timer: 1200 });
     }
 
@@ -1805,14 +1835,20 @@
       } else {
         let sum = 0;
         box.innerHTML = state.cart.map((item, idx) => {
-          sum += item.price * item.qty;
+          const lineSum = item.price * item.qty;
+          sum += lineSum;
           return `
-            <div class="flex items-center justify-between bg-[#FDF9F2] p-3 rounded-2xl border border-[#001166]/20 text-xs">
-              <div>
-                <div class="font-bold">${item.name}</div>
-                <div class="text-[#001166]/70">${item.price} ฿ × ${item.qty} ชิ้น</div>
+            <div class="flex items-center justify-between gap-2 bg-[#FDF9F2] p-3 rounded-2xl border border-[#001166]/20 text-xs">
+              <div class="flex-1 min-w-0">
+                <div class="font-bold truncate">${item.name}</div>
+                <div class="text-[#001166]/70">${item.price} ฿ / ชิ้น • รวม <strong>${lineSum.toFixed(0)} ฿</strong></div>
               </div>
-              <button onclick="removeCartItem(${idx})" class="text-red-600 font-semibold px-2">ลบ</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 rounded-full btn-outline font-bold text-sm flex items-center justify-center">-</button>
+                <span class="w-6 text-center font-bold">${item.qty}</span>
+                <button onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 rounded-full btn-primary font-bold text-sm flex items-center justify-center">+</button>
+                <button onclick="removeCartItem(${idx})" class="text-red-600 font-semibold pl-1.5">ลบ</button>
+              </div>
             </div>
           `;
         }).join('');
@@ -1821,9 +1857,28 @@
       openModal('cartModal');
     }
 
+    function updateCartItemQty(idx, delta) {
+      const item = state.cart[idx];
+      if (!item) return;
+      const prod = state.products.find(p => p.id === item.productId);
+      const maxStock = prod ? prod.stock : 999;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (nextQty <= maxStock) {
+        item.qty = nextQty;
+      } else {
+        Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: `มีสต็อกสูงสุด ${maxStock} ชิ้น`, showConfirmButton: false, timer: 1300 });
+      }
+      updateCartBadge();
+      renderProducts();
+      openCartModal();
+    }
+
     function removeCartItem(idx) {
       state.cart.splice(idx, 1);
       updateCartBadge();
+      renderProducts();
       openCartModal();
     }
 
