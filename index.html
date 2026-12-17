@@ -685,11 +685,18 @@
       <div id="adminTab-stock" class="hidden space-y-4 text-xs">
         <div class="pastel-box rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-sm">เติมสต็อกรหัสสินค้า (คั่นแต่ละชุดด้วย ---)</div>
-            <button type="button" onclick="insertStockTemplate()" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold">วางตัวอย่างฟอร์ม 5 บรรทัด</button>
+            <div class="font-bold text-sm">เติมสต็อกรหัสสินค้า</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="insertStockTemplate('ACCOUNT_5LINE')" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold">วางตัวอย่าง Account 5 บรรทัด (---)</button>
+              <button type="button" onclick="insertStockTemplate('EMAIL_1LINE')" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold">วางตัวอย่าง Email|Pass|Token</button>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#001166]/75 bg-[#FDF9F2] px-3 py-2 rounded-xl border border-[#001166]/20">
+            • <strong>Facebook / Account หลายบรรทัด:</strong> กรอก ชื่อ / เมล / รหัส / สองชั้น / ลิ้ง แล้วคั่นแต่ละชุดด้วย <code class="font-bold">---</code><br/>
+            • <strong>Hotmail / เมลบรรทัดเดียว:</strong> กรอก 1 บรรทัดต่อ 1 ชุด (เช่น <code class="font-bold">Email|Pass|Token</code>)
           </div>
           <select id="stockProductSelect" onchange="renderAdminStockManageList()" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/35"></select>
-          <textarea id="stockLinesTextarea" rows="8" placeholder="ชื่อ&#10;เมล&#10;รหัส&#10;สองชั้น&#10;ลิ้ง&#10;---&#10;ชื่อ&#10;เมล&#10;รหัส&#10;สองชั้น&#10;ลิ้ง" class="w-full p-3.5 rounded-2xl bg-[#FDF9F2] border border-[#001166]/35 font-mono text-xs"></textarea>
+          <textarea id="stockLinesTextarea" rows="10" placeholder="ชื่อ&#10;เมล&#10;รหัส&#10;สองชั้น&#10;ลิ้ง&#10;---&#10;ชื่อ&#10;เมล&#10;รหัส&#10;สองชั้น&#10;ลิ้ง" class="w-full p-3.5 rounded-2xl bg-[#FDF9F2] border border-[#001166]/35 font-mono text-xs"></textarea>
           <button onclick="adminSubmitStock()" class="btn-primary px-5 py-2.5 rounded-xl font-bold">บันทึกสต็อกเข้าคลัง</button>
         </div>
 
@@ -864,15 +871,15 @@
       ],
       localStockMap: {
         'PROD-01': Array.from({ length: 10 }, (_, i) => ({
-          id: 'ACC-FB-' + (i + 1),
+          id: 'ACC-HM-' + (i + 1),
           productId: 'PROD-01',
-          data: `Facebook เปล่า #${i + 1}\nfb_user${i + 1}@mail.com\nPassFB@${1000 + i}\n2FA-FB-${1111 + i}\nhttps://facebook.com/profile.${i + 1}`,
+          data: `TrunerArkell${73 + i}@hotmail.com|sukyrex${4137 + i}|M.C513_BAY.0.U.MsaArtifacts.-Cg0ufDv2SPox6Zbz*Eg*R8vf9q4fBBe2gjAIdEIdNhXVbuIJvICBqDVdwcVxMDLg8TjZasS`,
           status: 'AVAILABLE'
         })),
         'PROD-02': Array.from({ length: 8 }, (_, i) => ({
           id: 'ACC-IG-' + (i + 1),
           productId: 'PROD-02',
-          data: `Instagram บัญชี #${i + 1}\nig_user${i + 1}@mail.com\nPassIG@${2000 + i}\n2FA-IG-${2222 + i}\nhttps://instagram.com/user_${i + 1}`,
+          data: `ig_user${i + 1}@mail.com|PassIG@${2000 + i}|2FA-IG-${2222 + i}`,
           status: 'AVAILABLE'
         }))
       },
@@ -880,8 +887,8 @@
         {
           id: 'PROD-01',
           categoryId: 'CAT-01',
-          name: 'facebook เปล่า',
-          description: 'บัญชีพร้อมใช้งาน จัดส่งอัตโนมัติทันทีหลังชำระเงิน',
+          name: 'Hotmail - ไม่ติดสำรอง',
+          description: 'เมลพร้อมใช้งาน จัดส่งอัตโนมัติทันทีหลังชำระเงิน',
           price: 6,
           imageUrl: DEFAULT_MOMXY_LOGO,
           stock: 10
@@ -1629,7 +1636,10 @@
       }
       const res = await apiRequest('POST', 'adminAddStock', { adminPass: state.adminPass, productId, lines });
       if (!res.success) {
-        const chunks = lines.split('---').map(s => s.trim()).filter(Boolean);
+        // รองรับทั้งรูปแบบหลายบรรทัดคั่นด้วย --- (เช่น ชื่อ/เมล/รหัส/สองชั้น/ลิ้ง) และแบบ 1 บรรทัดต่อ 1 ชุด
+        const chunks = /(?:^|\r?\n)\s*---\s*(?:\r?\n|$)/.test(lines)
+          ? lines.split(/(?:^|\r?\n)\s*---\s*(?:\r?\n|$)/).map(s => s.trim()).filter(Boolean)
+          : lines.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
         if (!state.localStockMap[productId]) state.localStockMap[productId] = [];
         chunks.forEach((chunk, idx) => {
           state.localStockMap[productId].push({
@@ -1730,7 +1740,17 @@
         }
         await refreshAdminData();
         loadStoreData();
-        Swal.fire({ icon: 'success', title: res.message || 'แก้ไขข้อมูลสต็อกเรียบร้อย!', confirmButtonColor: '#001166' });
+        Swal.fire({ icon: 'success', title: res.message || 'แก้ไขรหัสสต็อกเรียบร้อยแล้ว', confirmButtonColor: '#001166' });
+      }
+    }
+
+    function insertStockTemplate(type = 'ACCOUNT_5LINE') {
+      const ta = document.getElementById('stockLinesTextarea');
+      if (!ta) return;
+      if (type === 'EMAIL_1LINE') {
+        ta.value = `TrunerArkell73@hotmail.com|sukyrex4137|M.C513_BAY.0.U.MsaArtifacts.-Cg0ufDv2SPox6Zbz*Eg*R8vf9q4fBBe2gjAIdEIdNhXVbuIJvICBqDVdwcVxMDLg8TjZasS\nTrunerArkell74@hotmail.com|sukyrex4138|M.C513_BAY.0.U.MsaArtifacts.-Cg0ufDv2SPox6Zbz*Eg*R8vf9q4fBBe2gjAIdEIdNhXVbuIJvICBqDVdwcVxMDLg8TjZasS`;
+      } else {
+        ta.value = `ชื่อ\nเมล\nรหัส\nสองชั้น\nลิ้ง\n---\nชื่อ\nเมล\nรหัส\nสองชั้น\nลิ้ง`;
       }
     }
 
@@ -1928,7 +1948,7 @@
     function insertStockTemplate() {
       const ta = document.getElementById('stockLinesTextarea');
       if (ta) {
-        ta.value = `ชื่อบัญชี 1\nexample@mail.com\npass1234\n2FA-CODE-1111\nhttps://facebook.com/profile1\n---\nชื่อบัญชี 2\nuser2@mail.com\nsamepass123\n2FA-CODE-2222\nhttps://facebook.com/profile2`;
+        ta.value = `TrunerArkell73@hotmail.com|sukyrex4137|M.C513_BAY.0.U.MsaArtifacts.-Cg0ufDv2SPox6Zbz*Eg*R8vf9q4fBBe2gjAIdEIdNhXVbuIJvICBqDVdwcVxMDLg8TjZasS\nTrunerArkell74@hotmail.com|sukyrex4138|M.C513_BAY.0.U.MsaArtifacts.-Cg0ufDv2SPox6Zbz*Eg*R8vf9q4fBBe2gjAIdEIdNhXVbuIJvICBqDVdwcVxMDLg8TjZasS\nTrunerArkell75@hotmail.com|sukyrex4139|M.C513_BAY.0.U.MsaArtifacts.-Cg0ufDv2SPox6Zbz*Eg*R8vf9q4fBBe2gjAIdEIdNhXVbuIJvICBqDVdwcVxMDLg8TjZasS`;
       }
     }
 
@@ -2241,7 +2261,7 @@
         Swal.fire({
           icon: 'success',
           title: 'สั่งซื้อสำเร็จ!',
-          html: `<div class="text-left text-xs bg-[#FDF9F2] p-3 rounded-xl border border-[#001166]/30 whitespace-pre-wrap font-mono">${res.deliveredData}</div>`,
+          html: `<div class="text-left text-xs bg-[#FDF9F2] p-3 rounded-xl border border-[#001166]/30 whitespace-pre-wrap font-mono break-all">${res.deliveredData}</div>`,
           showCancelButton: true,
           confirmButtonText: 'คัดลอกรหัส',
           cancelButtonText: 'ดูประวัติการสั่งซื้อ',
@@ -2250,9 +2270,78 @@
           if (r.isConfirmed) copyTextValue(res.deliveredData, 'คัดลอกรหัสสินค้าแล้ว');
           else openProfileModal('orders');
         });
-      } else {
-        Swal.fire({ icon: 'error', title: 'สั่งซื้อไม่สำเร็จ', text: (res && res.message) || 'เกิดข้อผิดพลาดในการสั่งซื้อ', confirmButtonColor: '#001166' });
+        return;
+      } else if (res && res.message && !res.message.startsWith('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ') && res.message !== 'ยังไม่ได้เชื่อมต่อ Web App URL') {
+        Swal.fire({ icon: 'error', title: 'สั่งซื้อไม่สำเร็จ', text: res.message, confirmButtonColor: '#001166' });
+        return;
       }
+
+      // ตัดสต็อกและจัดรูปแบบการส่งรหัส [ ชื่อสินค้า ] + คั่นด้วย ---
+      for (const item of state.cart) {
+        const avail = (state.localStockMap[item.productId] || []).filter(a => a.status === 'AVAILABLE');
+        if (avail.length < item.qty) {
+          Swal.fire({ icon: 'error', title: 'สต็อกไม่เพียงพอ', text: `สินค้า "${item.name}" คงเหลือ ${avail.length} ชิ้น`, confirmButtonColor: '#001166' });
+          return;
+        }
+      }
+
+      const deliveredSections = [];
+      for (const item of state.cart) {
+        const allList = state.localStockMap[item.productId] || [];
+        let takenCount = 0;
+        const pickedCodes = [];
+        for (const acc of allList) {
+          if (acc.status === 'AVAILABLE' && takenCount < item.qty) {
+            acc.status = 'SOLD';
+            pickedCodes.push(acc.data);
+            takenCount++;
+          }
+        }
+        deliveredSections.push(`[ ${item.name} ]\n${pickedCodes.join('\n---\n')}`);
+      }
+
+      const deliveredText = deliveredSections.join('\n\n');
+      const newBal = Math.round((Number(state.user.balance || 0) - totalNeed) * 100) / 100;
+      state.user.balance = newBal;
+      localStorage.setItem('momxy_user', JSON.stringify(state.user));
+      const localUsers = JSON.parse(localStorage.getItem('momxy_local_users') || '[]');
+      const uFound = localUsers.find(u => u.username === state.user.username);
+      if (uFound) {
+        uFound.balance = newBal;
+        localStorage.setItem('momxy_local_users', JSON.stringify(localUsers));
+      }
+      updateUserHeaderUI();
+      syncLocalStockCounts();
+
+      const newOrder = {
+        orderId: 'ORD-' + Date.now(),
+        totalAmount: totalNeed,
+        deliveredData: deliveredText,
+        createdAt: new Date().toLocaleString('th-TH')
+      };
+      state.localOrders.unshift(newOrder);
+      localStorage.setItem('momxy_local_orders_' + state.user.username, JSON.stringify(state.localOrders));
+
+      const statOrdersEl = document.getElementById('statOrders');
+      if (statOrdersEl) statOrdersEl.innerText = Number(statOrdersEl.innerText || 0) + 1;
+
+      state.cart = [];
+      updateCartBadge();
+      closeModal('cartModal');
+      renderProducts();
+
+      Swal.fire({
+        icon: 'success',
+        title: 'สั่งซื้อสำเร็จ!',
+        html: `<div class="text-left text-xs bg-[#FDF9F2] p-3 rounded-xl border border-[#001166]/30 whitespace-pre-wrap font-mono break-all">${deliveredText}</div>`,
+        showCancelButton: true,
+        confirmButtonText: 'คัดลอกรหัส',
+        cancelButtonText: 'ดูประวัติการสั่งซื้อ',
+        confirmButtonColor: '#001166'
+      }).then(r => {
+        if (r.isConfirmed) copyTextValue(deliveredText, 'คัดลอกรหัสสินค้าแล้ว');
+        else openProfileModal('orders');
+      });
     }
 
     async function openProfileModal(defaultTab = 'orders') {
@@ -2299,7 +2388,7 @@
               <span>${o.orderId} ${i === 0 ? '<span class="bg-[#001166] text-white text-[10px] px-2 py-0.5 rounded-full">ล่าสุด</span>' : ''}</span>
               <span>${Number(o.totalAmount || 0).toFixed(2)} ฿</span>
             </div>
-            <pre class="bg-white p-2 rounded-xl border border-[#001166]/15 text-[11px] whitespace-pre-wrap font-mono">${o.deliveredData || ''}</pre>
+            <pre class="bg-white p-2 rounded-xl border border-[#001166]/15 text-[11px] whitespace-pre-wrap font-mono break-all">${o.deliveredData || ''}</pre>
             <button onclick="copyTextValue(\`${String(o.deliveredData || '').replace(/`/g, '')}\`, 'คัดลอกรหัสแล้ว')" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold">คัดลอกรหัส</button>
           </div>
         `).join('');
@@ -2375,6 +2464,8 @@
           const parsedUser = JSON.parse(savedUser);
           if (parsedUser && parsedUser.username) {
             state.user = Object.assign({}, parsedUser, { balance: Number(parsedUser.balance || 0) });
+            const savedOrders = localStorage.getItem('momxy_local_orders_' + state.user.username);
+            if (savedOrders) state.localOrders = JSON.parse(savedOrders);
             updateUserHeaderUI();
           }
         }
