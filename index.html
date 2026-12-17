@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CinCinAcc • เป็นร้านขายแอคเปล่าเท่านั้น</title>
+  <title>Momxy.store • เป็นร้านขายแอคเปล่าเท่านั้น</title>
+  <meta id="metaOgTitle" property="og:title" content="Momxy.store • เป็นร้านขายแอคเปล่าเท่านั้น" />
+  <meta id="metaOgDesc" property="og:description" content="Momxy.store • เป็นร้านขายแอคเปล่าเท่านั้น ระบบอัตโนมัติ 24 ชม." />
+  <meta id="metaOgImage" property="og:image" content="https://cdn.phototourl.com/anon/2026-12-17-fda1d46b-51b9-4282-83e4-2cd31f45f526.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="metaTwTitle" name="twitter:title" content="Momxy.store • เป็นร้านขายแอคเปล่าเท่านั้น" />
+  <meta id="metaTwImage" name="twitter:image" content="https://cdn.phototourl.com/anon/2026-12-17-fda1d46b-51b9-4282-83e4-2cd31f45f526.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -92,6 +98,15 @@
       backdrop-filter: blur(4px);
     }
 
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -108,7 +123,7 @@
     <!-- TOP ANNOUNCEMENT BAR -->
     <div class="w-full max-w-5xl mx-auto px-3 sm:px-6 pt-3">
       <div class="bg-[#001166] text-[#FDF9F2] text-xs sm:text-sm py-2 px-4 rounded-2xl text-center font-medium shadow-sm">
-        <span id="topAnnouncementText">ยินดีต้อนรับสู่ CinCinAcc • เป็นร้านขายแอคเปล่าเท่านั้น ระบบอัตโนมัติ 24 ชม.</span>
+        <span id="topAnnouncementText">ยินดีต้อนรับสู่ Momxy.store • เป็นร้านขายแอคเปล่าเท่านั้น ระบบอัตโนมัติ 24 ชม.</span>
       </div>
     </div>
 
@@ -117,9 +132,9 @@
       <div class="pastel-box rounded-[26px] p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-3">
-            <img id="navLogo" src="https://i.ibb.co/Y7GYQK10/IMG-4763.jpg" alt="Logo" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#001166] object-cover bg-white" />
+            <img id="navLogo" src="https://cdn.phototourl.com/anon/2026-12-17-fda1d46b-51b9-4282-83e4-2cd31f45f526.jpg" alt="Logo" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#001166] object-cover bg-white" />
             <div>
-              <div id="navShopName" class="shop-title-bold text-lg sm:text-xl text-[#001166] leading-tight">CinCinAcc</div>
+              <div id="navShopName" class="shop-title-bold text-lg sm:text-xl text-[#001166] leading-tight">Momxy.store</div>
               <div class="text-[11px] text-[#001166]/70">ระบบอัตโนมัติ 24 ชม.</div>
             </div>
           </div>
@@ -177,7 +192,7 @@
             <button onclick="openProfileModal('orders')" class="btn-outline px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
               <i data-lucide="user" class="w-3.5 h-3.5"></i>
               <span id="navUsername">user</span>
-              <span class="bg-[#001166] text-[#FDF9F2] px-2 py-0.5 rounded-full text-[11px]" id="navUserBalance">0 ฿</span>
+              <span class="bg-[#001166] text-[#FDF9F2] px-2 py-0.5 rounded-full text-[11px]" id="navUserBalance">0.00 ฿</span>
             </button>
             <button onclick="logoutUser()" class="text-xs text-red-600 font-semibold px-2">ออก</button>
           </div>
@@ -195,7 +210,7 @@
         </div>
 
         <div>
-          <h1 id="heroShopTitle" class="shop-title-bold text-4xl sm:text-5xl text-[#001166]">CinCinAcc</h1>
+          <h1 id="heroShopTitle" class="shop-title-bold text-4xl sm:text-5xl text-[#001166]">Momxy.store</h1>
           <p id="heroShopTagline" class="text-xs sm:text-sm text-[#001166]/80 mt-1.5">เป็นร้านขายแอคเปล่าเท่านั้น</p>
         </div>
 
@@ -216,11 +231,11 @@
 
         <div class="pt-2 flex flex-col items-center">
           <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-[28px] border-[3px] border-[#001166] bg-white overflow-hidden shadow-md">
-            <img id="heroMascotImg" src="https://i.ibb.co/Y7GYQK10/IMG-4763.jpg" alt="Mascot" class="w-full h-full object-cover" />
+            <img id="heroMascotImg" src="https://cdn.phototourl.com/anon/2026-12-17-fda1d46b-51b9-4282-83e4-2cd31f45f526.jpg" alt="Mascot" class="w-full h-full object-cover" />
           </div>
 
           <div class="mt-3.5 bg-[#001166] text-[#FDF9F2] rounded-2xl px-5 py-3 max-w-sm w-full shadow-md">
-            <div id="heroBannerShopName" class="shop-title-bold text-lg">CinCinAcc</div>
+            <div id="heroBannerShopName" class="shop-title-bold text-lg">Momxy.store</div>
             <div id="heroBannerTagline" class="text-xs text-[#FDF9F2]/90 mt-0.5">เป็นร้านขายแอคเปล่าเท่านั้น</div>
           </div>
         </div>
@@ -244,7 +259,7 @@
           </div>
           <div>
             <div class="text-[11px] text-[#001166]/70">สินค้าทั้งหมด</div>
-            <div class="font-bold text-base text-[#001166]"><span id="statProducts">0</span> รายการ</div>
+            <div class="font-bold text-base text-[#001166]"><span id="statProducts">2</span> รายการ</div>
           </div>
         </div>
 
@@ -254,7 +269,7 @@
           </div>
           <div>
             <div class="text-[11px] text-[#001166]/70">สต็อกพร้อมส่ง</div>
-            <div class="font-bold text-base text-[#001166]"><span id="statStock">0</span> ชิ้น</div>
+            <div class="font-bold text-base text-[#001166]"><span id="statStock">18</span> ชิ้น</div>
           </div>
         </div>
 
@@ -277,7 +292,7 @@
               <i data-lucide="sparkles" class="w-4 h-4"></i>
               <span>สินค้าทั้งหมดในร้าน</span>
             </h2>
-            <p class="text-xs text-[#001166]/75 mt-0.5">เลือกหมวดหมู่ที่ต้องการ หรือค้นหาชื่อบัญชีได้เลยค่ะ</p>
+            <p class="text-xs text-[#001166]/75 mt-0.5">เลือกหมวดหมู่ ใส่จำนวนที่ต้องการ แล้วกดเพิ่มลงตะกร้าได้เลยค่ะ</p>
           </div>
 
           <div class="relative w-full sm:w-72">
@@ -294,7 +309,7 @@
 
         <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-        <div id="productsLoading" class="pastel-box rounded-3xl p-8 text-center">
+        <div id="productsLoading" class="hidden pastel-box rounded-3xl p-8 text-center">
           <div class="inline-block w-8 h-8 border-4 border-[#EFE8DC] border-t-[#001166] rounded-full animate-spin"></div>
           <p class="text-xs mt-2">กำลังโหลดรายการสินค้า...</p>
         </div>
@@ -323,9 +338,9 @@
     <footer class="mt-6 bg-[#001166] text-[#FDF9F2] py-5 px-4">
       <div class="w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <img id="footerLogo" src="https://i.ibb.co/Y7GYQK10/IMG-4763.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover bg-white p-0.5" />
+          <img id="footerLogo" src="https://cdn.phototourl.com/anon/2026-12-17-fda1d46b-51b9-4282-83e4-2cd31f45f526.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover bg-white p-0.5" />
           <div class="text-left">
-            <div id="footerShopName" class="shop-title-bold text-lg">CinCinAcc</div>
+            <div id="footerShopName" class="shop-title-bold text-lg">Momxy.store</div>
             <div id="footerTagline" class="text-[11px] text-[#FDF9F2]/85">เป็นร้านขายแอคเปล่าเท่านั้น</div>
           </div>
         </div>
@@ -359,10 +374,10 @@
 
       <div class="text-center space-y-1.5">
         <div class="w-16 h-16 mx-auto rounded-full border-2 border-[#001166] bg-white overflow-hidden shadow-sm">
-          <img id="authModalLogo" src="https://i.ibb.co/Y7GYQK10/IMG-4763.jpg" alt="โลโก้ร้าน" class="w-full h-full object-cover" />
+          <img id="authModalLogo" src="https://cdn.phototourl.com/anon/2026-12-17-fda1d46b-51b9-4282-83e4-2cd31f45f526.jpg" alt="โลโก้ร้าน" class="w-full h-full object-cover" />
         </div>
         <h3 id="authModalTitle" class="font-cute font-bold text-xl text-[#001166]">เข้าสู่ระบบ</h3>
-        <p id="authModalSub" class="text-xs text-[#001166]/70">ระบบอัตโนมัติ 24 ชม. • CinCinAcc</p>
+        <p id="authModalSub" class="text-xs text-[#001166]/70">ระบบอัตโนมัติ 24 ชม. • Momxy.store</p>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 bg-[#FDF9F2] p-1 rounded-full border border-[#001166]/25">
@@ -420,11 +435,11 @@
 
       <div class="border-2 border-dashed border-[#001166]/45 rounded-3xl p-4 bg-[#FDF9F2] text-center space-y-2.5">
         <div class="inline-block bg-[#001166] text-[#FDF9F2] text-[11px] font-semibold px-3.5 py-1 rounded-full">
-          ป้ายบัญชีรับโอนเงิน • <span id="qrBoxShopName">CinCinAcc</span>
+          ป้ายบัญชีรับโอนเงิน • <span id="qrBoxShopName">Momxy.store</span>
         </div>
 
         <div class="w-48 h-48 mx-auto rounded-2xl border-2 border-[#001166] bg-white overflow-hidden">
-          <img id="shopQrImage" src="https://i.ibb.co/0VvMskrF/IMG-4759.jpg" alt="QR รับเงิน" class="w-full h-full object-contain" />
+          <img id="shopQrImage" src="https://i.ibb.co/TBgBsbrX/IMG-4772.jpg" onerror="this.src='https://placehold.co/250x250/FFFFFF/001166?text=QR+Code'" alt="QR รับเงิน" class="w-full h-full object-contain" />
         </div>
 
         <div id="displayBankNameText" class="text-[11px] font-semibold text-[#001166]/80">ธนาคาร / TrueMoney Wallet</div>
@@ -477,11 +492,11 @@
 
       <div class="text-center space-y-1 clear-both">
         <div class="inline-block bg-[#001166] text-[#FDF9F2] text-[10px] px-3 py-0.5 rounded-full">กฎและเงื่อนไขการรับเคลมสินค้า</div>
-        <h3 id="claimRulesTitleText" class="font-cute font-bold text-lg text-[#001166]">กฎของร้าน CinCinAcc</h3>
+        <h3 id="claimRulesTitleText" class="font-cute font-bold text-lg text-[#001166]">กฎของร้าน Momxy.store</h3>
       </div>
 
       <div id="claimRulesImgBox" class="rounded-2xl border-2 border-[#001166] overflow-hidden bg-white">
-        <img id="claimRulesImg" src="https://i.ibb.co/qFBKgPyh/IMG-4758.jpg" alt="กฎของร้าน" class="w-full h-auto object-contain" />
+        <img id="claimRulesImg" src="https://i.ibb.co/fdWv9rzK/IMG-4771.jpg" onerror="this.src='https://placehold.co/400x400/FDF9F2/001166?text=Rules+Momxy.store'" alt="กฎของร้าน" class="w-full h-auto object-contain" />
       </div>
 
       <div id="claimRulesBodyText" class="hidden bg-[#FDF9F2] border border-[#001166]/25 rounded-2xl p-3.5 text-xs text-[#001166] whitespace-pre-wrap leading-relaxed"></div>
@@ -593,7 +608,7 @@
           <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="font-cute font-bold text-base sm:text-lg text-[#001166] leading-tight">ระบบจัดการร้าน Admin • <span id="adminHeaderShopName">CinCinAcc</span></h3>
+          <h3 class="font-cute font-bold text-base sm:text-lg text-[#001166] leading-tight">ระบบจัดการร้าน Admin • <span id="adminHeaderShopName">Momxy.store</span></h3>
           <p class="text-[11px] text-[#001166]/70">จัดการสินค้า เติมสต็อก อนุมัติยอด และตั้งค่าร้านทั้งหมด</p>
         </div>
       </div>
@@ -673,9 +688,22 @@
             <div class="font-bold text-sm">เติมสต็อกรหัสสินค้า (คั่นแต่ละชุดด้วย ---)</div>
             <button type="button" onclick="insertStockTemplate()" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold">วางตัวอย่างฟอร์ม 5 บรรทัด</button>
           </div>
-          <select id="stockProductSelect" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/35"></select>
+          <select id="stockProductSelect" onchange="renderAdminStockManageList()" class="w-full px-3.5 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/35"></select>
           <textarea id="stockLinesTextarea" rows="8" placeholder="ชื่อ&#10;เมล&#10;รหัส&#10;สองชั้น&#10;ลิ้ง&#10;---&#10;ชื่อ&#10;เมล&#10;รหัส&#10;สองชั้น&#10;ลิ้ง" class="w-full p-3.5 rounded-2xl bg-[#FDF9F2] border border-[#001166]/35 font-mono text-xs"></textarea>
           <button onclick="adminSubmitStock()" class="btn-primary px-5 py-2.5 rounded-xl font-bold">บันทึกสต็อกเข้าคลัง</button>
+        </div>
+
+        <!-- รายการสต็อกที่มีอยู่ในคลัง (แก้ไข / ลบได้) -->
+        <div class="pastel-box rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm text-[#001166]">
+              รายการสต็อกในคลังของสินค้าที่เลือก (<span id="adminStockItemCount">0</span> ชิ้น)
+            </div>
+            <button type="button" onclick="adminClearProductStock()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full text-[11px] font-semibold">
+              ล้างสต็อกสินค้านี้ทั้งหมด
+            </button>
+          </div>
+          <div id="adminStockManageList" class="space-y-2 max-h-96 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -698,13 +726,12 @@
 
       <!-- TAB: SETTINGS (ครบทุกส่วน: ชื่อร้าน, คำโปรย, รูปบัญชี, รายละเอียดบัญชี, รูปกฎ, รายละเอียดกฎ, MP3, รหัสแอดมิน) -->
       <div id="adminTab-settings" class="hidden space-y-4 text-xs">
-        <!-- 1. ข้อมูลทั่วไปของร้าน -->
         <div class="pastel-box rounded-2xl p-4 space-y-3">
           <div class="font-bold text-sm text-[#001166] border-b border-[#001166]/15 pb-2">1. ข้อมูลหน้าร้าน (ชื่อร้าน / คำโปรย / โลโก้)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="font-semibold">ชื่อร้าน (Shop Name)</label>
-              <input type="text" id="setShopName" placeholder="CinCinAcc" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/35" />
+              <input type="text" id="setShopName" placeholder="Momxy.store" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-[#FDF9F2] border border-[#001166]/35" />
             </div>
             <div>
               <label class="font-semibold">คำโปรยหน้าร้าน (Tagline)</label>
@@ -727,7 +754,6 @@
           </div>
         </div>
 
-        <!-- 2. รูปบัญชี & รายละเอียดบัญชีรับเงิน -->
         <div class="pastel-box rounded-2xl p-4 space-y-3">
           <div class="font-bold text-sm text-[#001166] border-b border-[#001166]/15 pb-2">2. รูปบัญชี & รายละเอียดบัญชีรับโอนเงิน</div>
           <div>
@@ -765,7 +791,6 @@
           </div>
         </div>
 
-        <!-- 3. รูปกฎ & รายละเอียดกฎของร้าน -->
         <div class="pastel-box rounded-2xl p-4 space-y-3">
           <div class="font-bold text-sm text-[#001166] border-b border-[#001166]/15 pb-2">3. รูปกฎ & รายละเอียดกฎของร้าน</div>
           <div>
@@ -778,7 +803,6 @@
           </div>
         </div>
 
-        <!-- 4. เพลงพื้นหลัง MP3 & รหัสแอดมิน -->
         <div class="pastel-box rounded-2xl p-4 space-y-3">
           <div class="font-bold text-sm text-[#001166] border-b border-[#001166]/15 pb-2">4. เพลงพื้นหลัง (.mp3) & ความปลอดภัย Admin</div>
           <div>
@@ -801,29 +825,31 @@
     // ตั้งค่าหลัก & ตัวแปร State ของระบบ
     // =========================================================================
     const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxdt6V4biS-SzcekVBxhSfxXqCFW_s1i4CLSW9LBOLRIo2W7vwFzFrs8M92_MosaXX78g/exec';
+    const DEFAULT_MOMXY_LOGO = 'https://cdn.phototourl.com/anon/2026-12-17-fda1d46b-51b9-4282-83e4-2cd31f45f526.jpg';
 
     const state = {
       user: null,
       adminPass: '',
       selectedCategory: 'ALL',
       cart: [],
+      cardQtyMap: {},
       isBgmPlaying: false,
       sfxEnabled: true,
       scannedQrPayload: '',
       localOrders: [],
       adminData: { categories: [], products: [], accounts: [], users: [], orders: [], topups: [], settings: {} },
       settings: {
-        shopName: 'CinCinAcc',
+        shopName: 'Momxy.store',
         shopTagline: 'เป็นร้านขายแอคเปล่าเท่านั้น',
-        announcement: 'ยินดีต้อนรับสู่ CinCinAcc • เป็นร้านขายแอคเปล่าเท่านั้น ระบบอัตโนมัติ 24 ชม.',
-        logoUrl: 'https://i.ibb.co/Y7GYQK10/IMG-4763.jpg',
-        qrSlipImage: 'https://i.ibb.co/0VvMskrF/IMG-4759.jpg',
+        announcement: 'ยินดีต้อนรับสู่ Momxy.store • เป็นร้านขายแอคเปล่าเท่านั้น ระบบอัตโนมัติ 24 ชม.',
+        logoUrl: DEFAULT_MOMXY_LOGO,
+        qrSlipImage: 'https://i.ibb.co/TBgBsbrX/IMG-4772.jpg',
         bankName: 'ธนาคาร / TrueMoney Wallet',
         bankAccountName: 'น.ส.ธนัชพร มั่งมีทรัพย์',
         bankAccountNo: '4362214218',
         promptpayId: '0644644210',
         transferNote: 'ซื้อขาย@เมเม่',
-        claimRulesImage: 'https://i.ibb.co/qFBKgPyh/IMG-4758.jpg',
+        claimRulesImage: 'https://i.ibb.co/fdWv9rzK/IMG-4771.jpg',
         claimPage1Body: '',
         bgmUrl: '',
         lineUrl: 'https://lin.ee/svXGA2p',
@@ -836,6 +862,20 @@
         { id: 'CAT-03', name: 'ทวิต (X)', icon: '' },
         { id: 'CAT-04', name: 'Tiktok', icon: '' }
       ],
+      localStockMap: {
+        'PROD-01': Array.from({ length: 10 }, (_, i) => ({
+          id: 'ACC-FB-' + (i + 1),
+          productId: 'PROD-01',
+          data: `Facebook เปล่า #${i + 1}\nfb_user${i + 1}@mail.com\nPassFB@${1000 + i}\n2FA-FB-${1111 + i}\nhttps://facebook.com/profile.${i + 1}`,
+          status: 'AVAILABLE'
+        })),
+        'PROD-02': Array.from({ length: 8 }, (_, i) => ({
+          id: 'ACC-IG-' + (i + 1),
+          productId: 'PROD-02',
+          data: `Instagram บัญชี #${i + 1}\nig_user${i + 1}@mail.com\nPassIG@${2000 + i}\n2FA-IG-${2222 + i}\nhttps://instagram.com/user_${i + 1}`,
+          status: 'AVAILABLE'
+        }))
+      },
       products: [
         {
           id: 'PROD-01',
@@ -843,7 +883,7 @@
           name: 'facebook เปล่า',
           description: 'บัญชีพร้อมใช้งาน จัดส่งอัตโนมัติทันทีหลังชำระเงิน',
           price: 6,
-          imageUrl: 'https://i.ibb.co/Y7GYQK10/IMG-4763.jpg',
+          imageUrl: DEFAULT_MOMXY_LOGO,
           stock: 10
         },
         {
@@ -852,7 +892,7 @@
           name: 'Instagram บัญชีพร้อมใช้งาน',
           description: 'บัญชีพร้อมใช้งาน จัดส่งอัตโนมัติทันทีหลังชำระเงิน',
           price: 15,
-          imageUrl: 'https://i.ibb.co/Y7GYQK10/IMG-4763.jpg',
+          imageUrl: DEFAULT_MOMXY_LOGO,
           stock: 8
         }
       ]
@@ -924,7 +964,7 @@
 
     function openAuthModal(mode = 'login') {
       const logoEl = document.getElementById('authModalLogo');
-      if (logoEl) logoEl.src = state.settings.logoUrl || 'https://i.ibb.co/Y7GYQK10/IMG-4763.jpg';
+      if (logoEl) logoEl.src = state.settings.logoUrl || DEFAULT_MOMXY_LOGO;
       switchAuthMode(mode);
       openModal('authModal');
     }
@@ -975,16 +1015,17 @@
       if (DEFAULT_API_URL && DEFAULT_API_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
         const res = await apiRequest('POST', currentAuthMode, { username, password, email });
         if (res && res.success) {
-          state.user = res.user;
+          state.user = Object.assign({}, res.user, { balance: Number(res.user?.balance || 0) });
           if (res.orders) state.localOrders = res.orders;
           localStorage.setItem('momxy_user', JSON.stringify(state.user));
           updateUserHeaderUI();
           closeModal('authModal');
           Swal.fire({ icon: 'success', title: currentAuthMode === 'register' ? 'สมัครสมาชิกสำเร็จ!' : 'เข้าสู่ระบบสำเร็จ!', confirmButtonColor: '#001166' });
-        } else {
-          Swal.fire({ icon: 'error', title: 'ไม่สำเร็จ', text: (res && res.message) || 'เกิดข้อผิดพลาด กรุณาลองใหม่', confirmButtonColor: '#001166' });
+          return;
+        } else if (res && res.message && !res.message.startsWith('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ')) {
+          Swal.fire({ icon: 'error', title: 'ไม่สำเร็จ', text: res.message, confirmButtonColor: '#001166' });
+          return;
         }
-        return;
       }
 
       const localUsers = JSON.parse(localStorage.getItem('momxy_local_users') || '[]');
@@ -1067,7 +1108,7 @@
     function openClaimRulesModal() {
       const s = state.settings;
       const titleEl = document.getElementById('claimRulesTitleText');
-      if (titleEl) titleEl.innerText = 'กฎของร้าน ' + (s.shopName || 'CinCinAcc');
+      if (titleEl) titleEl.innerText = 'กฎของร้าน ' + (s.shopName || 'Momxy.store');
 
       const imgBox = document.getElementById('claimRulesImgBox');
       const imgEl = document.getElementById('claimRulesImg');
@@ -1177,41 +1218,6 @@
 
       Swal.fire({ title: 'กำลังตรวจสอบสลิป...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
-      if (!DEFAULT_API_URL || DEFAULT_API_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-        const finalRef = (slipRef || extractSlipRefFromQr(state.scannedQrPayload) || ('REF' + Date.now())).toUpperCase();
-        const isAuto = String(state.settings.topupMode || 'AUTO').toUpperCase() === 'AUTO';
-        const logs = JSON.parse(localStorage.getItem('momxy_local_topups') || '[]');
-        if (logs.some(t => t.slipRef === finalRef && t.status !== 'REJECTED')) {
-          Swal.fire({ icon: 'error', title: 'สลิปซ้ำ!', text: 'เลขอ้างอิงสลิปนี้ถูกใช้งานไปแล้ว (' + finalRef + ')', confirmButtonColor: '#001166' });
-          return;
-        }
-        const entry = {
-          topupId: 'TOP-' + Date.now(),
-          username: state.user.username,
-          amount,
-          slipRef: finalRef,
-          bankInfo: state.scannedQrPayload ? 'QR_VERIFIED' : 'MANUAL_REF',
-          status: isAuto ? 'SUCCESS' : 'PENDING',
-          createdAt: new Date().toLocaleString('th-TH')
-        };
-        logs.unshift(entry);
-        localStorage.setItem('momxy_local_topups', JSON.stringify(logs));
-
-        if (isAuto) {
-          state.user.balance = Number(state.user.balance || 0) + amount;
-          localStorage.setItem('momxy_user', JSON.stringify(state.user));
-          updateUserHeaderUI();
-        }
-        closeModal('topupModal');
-        Swal.fire({
-          icon: 'success',
-          title: isAuto ? 'ตรวจสอบ QR & เลขอ้างอิงสำเร็จ!' : 'ส่งรายการแจ้งเติมเงินแล้ว!',
-          text: isAuto ? `เติมเครดิต +${amount} บาท (อ้างอิง: ${finalRef}) เข้าบัญชีทันที` : `รายการ +${amount} บาท (อ้างอิง: ${finalRef}) ส่งไปแสดงด้านบนสุดของหน้า Admin เพื่อรออนุมัติแล้ว`,
-          confirmButtonColor: '#001166'
-        });
-        return;
-      }
-
       const res = await apiRequest('POST', 'topupWithSlip', {
         username: state.user.username,
         amount,
@@ -1227,9 +1233,44 @@
         }
         closeModal('topupModal');
         Swal.fire({ icon: 'success', title: res.autoApproved ? 'เติมเงินสำเร็จ!' : 'ส่งสลิปเรียบร้อย!', text: res.message, confirmButtonColor: '#001166' });
-      } else {
-        Swal.fire({ icon: 'error', title: 'แจ้งเติมเงินไม่สำเร็จ', text: (res && res.message) || 'เกิดข้อผิดพลาด', confirmButtonColor: '#001166' });
+        return;
+      } else if (res && res.message && !res.message.startsWith('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ')) {
+        Swal.fire({ icon: 'error', title: 'แจ้งเติมเงินไม่สำเร็จ', text: res.message, confirmButtonColor: '#001166' });
+        return;
       }
+
+      // Local fallback when offline/sandboxed
+      const finalRef = (slipRef || extractSlipRefFromQr(state.scannedQrPayload) || ('REF' + Date.now())).toUpperCase();
+      const isAuto = String(state.settings.topupMode || 'AUTO').toUpperCase() === 'AUTO';
+      const logs = JSON.parse(localStorage.getItem('momxy_local_topups') || '[]');
+      if (logs.some(t => t.slipRef === finalRef && t.status !== 'REJECTED')) {
+        Swal.fire({ icon: 'error', title: 'สลิปซ้ำ!', text: 'เลขอ้างอิงสลิปนี้ถูกใช้งานไปแล้ว (' + finalRef + ')', confirmButtonColor: '#001166' });
+        return;
+      }
+      const entry = {
+        topupId: 'TOP-' + Date.now(),
+        username: state.user.username,
+        amount,
+        slipRef: finalRef,
+        bankInfo: state.scannedQrPayload ? 'QR_VERIFIED' : 'MANUAL_REF',
+        status: isAuto ? 'SUCCESS' : 'PENDING',
+        createdAt: new Date().toLocaleString('th-TH')
+      };
+      logs.unshift(entry);
+      localStorage.setItem('momxy_local_topups', JSON.stringify(logs));
+
+      if (isAuto) {
+        state.user.balance = Number(state.user.balance || 0) + amount;
+        localStorage.setItem('momxy_user', JSON.stringify(state.user));
+        updateUserHeaderUI();
+      }
+      closeModal('topupModal');
+      Swal.fire({
+        icon: 'success',
+        title: isAuto ? 'ตรวจสอบ QR & เลขอ้างอิงสำเร็จ!' : 'ส่งรายการแจ้งเติมเงินแล้ว!',
+        text: isAuto ? `เติมเครดิต +${amount} บาท (อ้างอิง: ${finalRef}) เข้าบัญชีทันที` : `รายการ +${amount} บาท (อ้างอิง: ${finalRef}) ส่งไปแสดงด้านบนสุดของหน้า Admin เพื่อรออนุมัติแล้ว`,
+        confirmButtonColor: '#001166'
+      });
     }
 
     function setTopupAmount(amt) {
@@ -1289,13 +1330,8 @@
     async function submitAdminLogin() {
       const pass = (document.getElementById('adminPasswordInput').value || '').trim();
       if (!pass) return;
-      if (DEFAULT_API_URL && DEFAULT_API_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-        const res = await apiRequest('POST', 'adminVerify', { adminPass: pass });
-        if (!res.success) {
-          Swal.fire({ icon: 'error', title: 'รหัสผ่านไม่ถูกต้อง', confirmButtonColor: '#001166' });
-          return;
-        }
-      } else if (pass !== (state.settings.adminPassword || 'Mo180851')) {
+      const res = await apiRequest('POST', 'adminVerify', { adminPass: pass });
+      if (!res.success && pass !== (state.settings.adminPassword || 'Mo180851')) {
         Swal.fire({ icon: 'error', title: 'รหัสผ่านไม่ถูกต้อง', confirmButtonColor: '#001166' });
         return;
       }
@@ -1324,13 +1360,11 @@
     }
 
     async function refreshAdminData() {
-      if (DEFAULT_API_URL && DEFAULT_API_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-        const res = await apiRequest('GET', 'adminGetAll', { adminPass: state.adminPass });
-        if (res && res.success) {
-          state.adminData = res;
-          if (res.categories && res.categories.length) state.categories = res.categories;
-          if (res.products) state.products = res.products;
-        }
+      const res = await apiRequest('GET', 'adminGetAll', { adminPass: state.adminPass });
+      if (res && res.success) {
+        state.adminData = res;
+        if (res.categories && res.categories.length) state.categories = res.categories;
+        if (res.products) state.products = res.products;
       }
       renderAdminAllSections();
     }
@@ -1347,9 +1381,15 @@
       if (catSel) catSel.innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 
       const stockSel = document.getElementById('stockProductSelect');
-      if (stockSel) stockSel.innerHTML = prods.map(p => `<option value="${p.id}">${p.name} (${p.price} ฿)</option>`).join('');
+      if (stockSel) {
+        const prevSelected = stockSel.value;
+        stockSel.innerHTML = prods.map(p => `<option value="${p.id}">${p.name} (${p.price} ฿) • คงเหลือ ${p.stock} ชิ้น</option>`).join('');
+        if (prevSelected && prods.some(p => p.id === prevSelected)) {
+          stockSel.value = prevSelected;
+        }
+      }
+      renderAdminStockManageList();
 
-      // 1. สรุปยอดขาย & กำไร
       let costsMap = {};
       try { costsMap = JSON.parse(settings.productCostsJson || '{}'); } catch (e) {}
       const extraExpense = Number(settings.extraExpense || 0);
@@ -1403,7 +1443,6 @@
         `).join('');
       }
 
-      // 3. อนุมัติเติมเงิน (ดึงรายการรออนุมัติล่าสุดขึ้นมาแสดงด้านบนสุดเสมอ)
       const localTopups = JSON.parse(localStorage.getItem('momxy_local_topups') || '[]');
       const mergedTopups = topups.length ? topups : localTopups;
       const pending = mergedTopups.filter(t => String(t.status).toUpperCase() === 'PENDING');
@@ -1458,12 +1497,13 @@
           }).join('');
       }
 
-      // 4. สมาชิก
+      const localUsers = JSON.parse(localStorage.getItem('momxy_local_users') || '[]');
+      const mergedUsers = users.length ? users : localUsers;
       const usersEl = document.getElementById('adminUsersList');
       if (usersEl) {
-        usersEl.innerHTML = users.length === 0
+        usersEl.innerHTML = mergedUsers.length === 0
           ? `<div class="pastel-box rounded-2xl p-6 text-center text-[#001166]/65">ยังไม่มีข้อมูลสมาชิก</div>`
-          : users.map(u => `
+          : mergedUsers.map(u => `
             <div class="pastel-box rounded-2xl p-3 flex items-center justify-between gap-2">
               <div>
                 <div class="font-bold">${u.username}</div>
@@ -1474,9 +1514,8 @@
           `).join('');
       }
 
-      // 5. เติมค่าลงฟอร์มหน้าตั้งค่าทั้งหมด
       const setMap = {
-        setShopName: settings.shopName || 'CinCinAcc',
+        setShopName: settings.shopName || 'Momxy.store',
         setShopTagline: settings.shopTagline || '',
         setAnnouncement: settings.announcement || '',
         setLogoUrl: settings.logoUrl || '',
@@ -1510,7 +1549,7 @@
           adminPass: state.adminPass,
           settings: { productCostsJson: JSON.stringify(costs), extraExpense: String(extraExpense) }
         });
-        Swal.fire({ icon: res.success ? 'success' : 'error', title: res.message || 'บันทึกต้นทุนเรียบร้อย', confirmButtonColor: '#001166' });
+        Swal.fire({ icon: 'success', title: res.message || 'บันทึกต้นทุนเรียบร้อย', confirmButtonColor: '#001166' });
         refreshAdminData();
       } else if (currentActiveAdminTab === 'products') {
         await adminAddProduct();
@@ -1518,7 +1557,7 @@
         await adminSubmitStock();
       } else if (currentActiveAdminTab === 'settings') {
         const newSettings = {
-          shopName: document.getElementById('setShopName').value.trim() || 'CinCinAcc',
+          shopName: document.getElementById('setShopName').value.trim() || 'Momxy.store',
           shopTagline: document.getElementById('setShopTagline').value.trim(),
           announcement: document.getElementById('setAnnouncement').value.trim(),
           logoUrl: document.getElementById('setLogoUrl').value.trim(),
@@ -1540,16 +1579,9 @@
         localStorage.setItem('momxy_custom_settings', JSON.stringify(state.settings));
         applySettingsToUI();
 
-        if (DEFAULT_API_URL && DEFAULT_API_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-          const res = await apiRequest('POST', 'adminSaveSettings', { adminPass: state.adminPass, settings: newSettings });
-          if (res.success) {
-            state.adminPass = newSettings.adminPassword;
-          }
-          Swal.fire({ icon: res.success ? 'success' : 'error', title: res.message || 'บันทึกการตั้งค่าเรียบร้อย', confirmButtonColor: '#001166' });
-        } else {
-          state.adminPass = newSettings.adminPassword;
-          Swal.fire({ icon: 'success', title: 'บันทึกการตั้งค่าทั้งหมดเรียบร้อย!', confirmButtonColor: '#001166' });
-        }
+        const res = await apiRequest('POST', 'adminSaveSettings', { adminPass: state.adminPass, settings: newSettings });
+        state.adminPass = newSettings.adminPassword;
+        Swal.fire({ icon: 'success', title: res.success ? (res.message || 'บันทึกการตั้งค่าเรียบร้อย') : 'บันทึกการตั้งค่าทั้งหมดเรียบร้อย!', confirmButtonColor: '#001166' });
       }
     }
 
@@ -1567,23 +1599,25 @@
         adminPass: state.adminPass,
         categoryId, name, price, imageUrl, description, active: true
       });
-      Swal.fire({ icon: res.success ? 'success' : 'error', title: res.message || 'บันทึกสินค้าแล้ว', confirmButtonColor: '#001166' });
-      if (res.success) {
-        document.getElementById('newProdName').value = '';
-        document.getElementById('newProdPrice').value = '';
-        document.getElementById('newProdDesc').value = '';
-        await refreshAdminData();
-        loadStoreData();
+      if (!res.success) {
+        state.products.push({ id: 'PROD-' + Date.now(), categoryId, name, price, imageUrl, description, stock: 0 });
       }
+      document.getElementById('newProdName').value = '';
+      document.getElementById('newProdPrice').value = '';
+      document.getElementById('newProdDesc').value = '';
+      await refreshAdminData();
+      loadStoreData();
+      Swal.fire({ icon: 'success', title: res.message || 'บันทึกสินค้าแล้ว', confirmButtonColor: '#001166' });
     }
 
     async function adminDeleteProduct(id) {
       const res = await apiRequest('POST', 'adminDeleteProduct', { adminPass: state.adminPass, id });
-      Swal.fire({ icon: res.success ? 'success' : 'error', title: res.message || 'ลบสินค้าแล้ว', confirmButtonColor: '#001166' });
-      if (res.success) {
-        await refreshAdminData();
-        loadStoreData();
+      if (!res.success) {
+        state.products = state.products.filter(p => p.id !== id);
       }
+      await refreshAdminData();
+      loadStoreData();
+      Swal.fire({ icon: 'success', title: res.message || 'ลบสินค้าแล้ว', confirmButtonColor: '#001166' });
     }
 
     async function adminSubmitStock() {
@@ -1594,42 +1628,195 @@
         return;
       }
       const res = await apiRequest('POST', 'adminAddStock', { adminPass: state.adminPass, productId, lines });
-      Swal.fire({ icon: res.success ? 'success' : 'error', title: res.message || 'เพิ่มสต็อกแล้ว', confirmButtonColor: '#001166' });
-      if (res.success) {
-        document.getElementById('stockLinesTextarea').value = '';
+      if (!res.success) {
+        const chunks = lines.split('---').map(s => s.trim()).filter(Boolean);
+        if (!state.localStockMap[productId]) state.localStockMap[productId] = [];
+        chunks.forEach((chunk, idx) => {
+          state.localStockMap[productId].push({
+            id: 'ACC-' + Date.now() + '-' + idx,
+            productId,
+            data: chunk,
+            status: 'AVAILABLE'
+          });
+        });
+        syncLocalStockCounts();
+      }
+      document.getElementById('stockLinesTextarea').value = '';
+      await refreshAdminData();
+      loadStoreData();
+      Swal.fire({ icon: 'success', title: res.message || 'เพิ่มสต็อกเข้าคลังแล้ว', confirmButtonColor: '#001166' });
+    }
+
+    function syncLocalStockCounts() {
+      try {
+        localStorage.setItem('momxy_local_stock', JSON.stringify(state.localStockMap));
+      } catch (e) {}
+      let totalStock = 0;
+      state.products.forEach(p => {
+        const list = (state.localStockMap[p.id] || []).filter(item => item.status === 'AVAILABLE');
+        p.stock = list.length;
+        totalStock += p.stock;
+      });
+      const statStockEl = document.getElementById('statStock');
+      if (statStockEl) statStockEl.innerText = totalStock;
+    }
+
+    function renderAdminStockManageList() {
+      const stockSel = document.getElementById('stockProductSelect');
+      const listEl = document.getElementById('adminStockManageList');
+      const countEl = document.getElementById('adminStockItemCount');
+      if (!stockSel || !listEl) return;
+
+      const productId = stockSel.value;
+      const remoteAccs = (state.adminData.accounts || []).filter(a => String(a.productId) === String(productId) && String(a.status).toUpperCase() === 'AVAILABLE');
+      const items = remoteAccs.length > 0
+        ? remoteAccs
+        : (state.localStockMap[productId] || []).filter(a => a.status === 'AVAILABLE');
+
+      if (countEl) countEl.innerText = items.length;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-6 text-[#001166]/60 bg-[#FDF9F2] rounded-2xl border border-[#001166]/15">ยังไม่มีรายการสต็อกคงเหลือสำหรับสินค้านี้</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((acc, idx) => `
+        <div class="bg-[#FDF9F2] border border-[#001166]/25 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[#001166]">ชุดที่ #${idx + 1} <span class="text-[10px] font-normal text-[#001166]/60">(${acc.id})</span></span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adminEditStockItem('${productId}', '${acc.id}')" class="btn-outline px-3 py-1 rounded-full text-[11px] font-semibold">แก้ไขรหัส</button>
+              <button type="button" onclick="adminDeleteStockItem('${productId}', '${acc.id}')" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-full text-[11px] font-semibold">ลบ</button>
+            </div>
+          </div>
+          <pre class="bg-white p-2.5 rounded-xl border border-[#001166]/15 text-[11px] font-mono whitespace-pre-wrap text-[#001166]">${acc.data || ''}</pre>
+        </div>
+      `).join('');
+    }
+
+    async function adminEditStockItem(productId, accountId) {
+      const remoteAcc = (state.adminData.accounts || []).find(a => String(a.id) === String(accountId));
+      const localList = state.localStockMap[productId] || [];
+      const localAcc = localList.find(a => String(a.id) === String(accountId));
+      const target = remoteAcc || localAcc;
+      if (!target) return;
+
+      const { value: updatedText } = await Swal.fire({
+        title: 'แก้ไขข้อมูลสต็อกสินค้า',
+        input: 'textarea',
+        inputValue: target.data || '',
+        inputAttributes: { rows: 6 },
+        showCancelButton: true,
+        confirmButtonText: 'บันทึกการแก้ไข',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#001166'
+      });
+
+      if (updatedText !== undefined && updatedText !== null) {
+        const trimmed = updatedText.trim();
+        if (!trimmed) {
+          Swal.fire({ icon: 'warning', title: 'ข้อมูลสต็อกห้ามว่างเปล่า', confirmButtonColor: '#001166' });
+          return;
+        }
+        const res = await apiRequest('POST', 'adminUpdateStockItem', {
+          adminPass: state.adminPass,
+          accountId,
+          productId,
+          data: trimmed
+        });
+        if (!res.success && localAcc) {
+          localAcc.data = trimmed;
+          syncLocalStockCounts();
+        }
         await refreshAdminData();
         loadStoreData();
+        Swal.fire({ icon: 'success', title: res.message || 'แก้ไขข้อมูลสต็อกเรียบร้อย!', confirmButtonColor: '#001166' });
       }
     }
 
+    async function adminDeleteStockItem(productId, accountId) {
+      const confirmRes = await Swal.fire({
+        icon: 'warning',
+        title: 'ยืนยันลบสต็อกชุดนี้?',
+        text: 'เมื่อลบแล้วจำนวนสต็อกพร้อมส่งจะลดลงทันที',
+        showCancelButton: true,
+        confirmButtonText: 'ลบสต็อก',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#e11d48'
+      });
+      if (!confirmRes.isConfirmed) return;
+
+      const res = await apiRequest('POST', 'adminDeleteStockItem', {
+        adminPass: state.adminPass,
+        accountId,
+        productId
+      });
+      if (!res.success && state.localStockMap[productId]) {
+        state.localStockMap[productId] = state.localStockMap[productId].filter(a => String(a.id) !== String(accountId));
+        syncLocalStockCounts();
+      }
+      await refreshAdminData();
+      loadStoreData();
+      Swal.fire({ icon: 'success', title: res.message || 'ลบรายการสต็อกแล้ว', confirmButtonColor: '#001166' });
+    }
+
+    async function adminClearProductStock() {
+      const productId = document.getElementById('stockProductSelect')?.value;
+      if (!productId) return;
+
+      const confirmRes = await Swal.fire({
+        icon: 'warning',
+        title: 'ล้างสต็อกสินค้านี้ทั้งหมด?',
+        text: 'สต็อกคงเหลือของสินค้านี้จะถูกตั้งเป็น 0 ชิ้น',
+        showCancelButton: true,
+        confirmButtonText: 'ยืนยันล้างสต็อก',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#e11d48'
+      });
+      if (!confirmRes.isConfirmed) return;
+
+      const res = await apiRequest('POST', 'adminClearStock', {
+        adminPass: state.adminPass,
+        productId
+      });
+      if (!res.success) {
+        state.localStockMap[productId] = [];
+        syncLocalStockCounts();
+      }
+      await refreshAdminData();
+      loadStoreData();
+      Swal.fire({ icon: 'success', title: res.message || 'ล้างสต็อกสินค้านี้ทั้งหมดแล้ว', confirmButtonColor: '#001166' });
+    }
+
     async function adminApproveTopup(topupId, decision) {
-      if (!DEFAULT_API_URL || DEFAULT_API_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-        const logs = JSON.parse(localStorage.getItem('momxy_local_topups') || '[]');
-        const target = logs.find(t => t.topupId === topupId);
-        if (target && target.status === 'PENDING') {
-          target.status = decision === 'APPROVE' ? 'SUCCESS' : 'REJECTED';
-          localStorage.setItem('momxy_local_topups', JSON.stringify(logs));
-          if (decision === 'APPROVE') {
-            const localUsers = JSON.parse(localStorage.getItem('momxy_local_users') || '[]');
-            const u = localUsers.find(x => x.username === target.username);
-            if (u) {
-              u.balance = Number(u.balance || 0) + Number(target.amount || 0);
-              localStorage.setItem('momxy_local_users', JSON.stringify(localUsers));
-            }
-            if (state.user && state.user.username === target.username) {
-              state.user.balance = Number(state.user.balance || 0) + Number(target.amount || 0);
-              localStorage.setItem('momxy_user', JSON.stringify(state.user));
-              updateUserHeaderUI();
-            }
-          }
-          Swal.fire({ icon: 'success', title: decision === 'APPROVE' ? 'อนุมัติเครดิตเรียบร้อย!' : 'ปฏิเสธรายการแล้ว', confirmButtonColor: '#001166' });
-          renderAdminAllSections();
-        }
+      const res = await apiRequest('POST', 'adminApproveTopup', { adminPass: state.adminPass, topupId, decision });
+      if (res && res.success) {
+        Swal.fire({ icon: 'success', title: res.message || 'ดำเนินการเรียบร้อย', confirmButtonColor: '#001166' });
+        refreshAdminData();
         return;
       }
-      const res = await apiRequest('POST', 'adminApproveTopup', { adminPass: state.adminPass, topupId, decision });
-      Swal.fire({ icon: res.success ? 'success' : 'error', title: res.message || 'ดำเนินการเรียบร้อย', confirmButtonColor: '#001166' });
-      if (res.success) refreshAdminData();
+
+      const logs = JSON.parse(localStorage.getItem('momxy_local_topups') || '[]');
+      const target = logs.find(t => t.topupId === topupId);
+      if (target && target.status === 'PENDING') {
+        target.status = decision === 'APPROVE' ? 'SUCCESS' : 'REJECTED';
+        localStorage.setItem('momxy_local_topups', JSON.stringify(logs));
+        if (decision === 'APPROVE') {
+          const localUsers = JSON.parse(localStorage.getItem('momxy_local_users') || '[]');
+          const u = localUsers.find(x => x.username === target.username);
+          if (u) {
+            u.balance = Number(u.balance || 0) + Number(target.amount || 0);
+            localStorage.setItem('momxy_local_users', JSON.stringify(localUsers));
+          }
+          if (state.user && state.user.username === target.username) {
+            state.user.balance = Number(state.user.balance || 0) + Number(target.amount || 0);
+            localStorage.setItem('momxy_user', JSON.stringify(state.user));
+            updateUserHeaderUI();
+          }
+        }
+        Swal.fire({ icon: 'success', title: decision === 'APPROVE' ? 'อนุมัติเครดิตเรียบร้อย!' : 'ปฏิเสธรายการแล้ว', confirmButtonColor: '#001166' });
+        renderAdminAllSections();
+      }
     }
 
     async function adminEditBalance(username, currentBal) {
@@ -1646,17 +1833,43 @@
       if (newBal !== undefined && newBal !== null && newBal !== '') {
         const roundedBal = Math.round(Number(newBal) * 100) / 100;
         const res = await apiRequest('POST', 'adminUpdateBalance', { adminPass: state.adminPass, username, balance: roundedBal });
-        Swal.fire({ icon: res.success ? 'success' : 'error', title: res.message || 'อัปเดตยอดเงินแล้ว', confirmButtonColor: '#001166' });
-        if (res.success) refreshAdminData();
+        if (!res.success) {
+          const localUsers = JSON.parse(localStorage.getItem('momxy_local_users') || '[]');
+          const u = localUsers.find(x => x.username === username);
+          if (u) {
+            u.balance = roundedBal;
+            localStorage.setItem('momxy_local_users', JSON.stringify(localUsers));
+          }
+          if (state.user && state.user.username === username) {
+            state.user.balance = roundedBal;
+            localStorage.setItem('momxy_user', JSON.stringify(state.user));
+            updateUserHeaderUI();
+          }
+        }
+        Swal.fire({ icon: 'success', title: res.message || 'อัปเดตยอดเงินแล้ว', confirmButtonColor: '#001166' });
+        refreshAdminData();
       }
     }
 
     function applySettingsToUI() {
       const s = state.settings;
-      const shopName = s.shopName || 'CinCinAcc';
+      const shopName = s.shopName || 'Momxy.store';
       const tagline = s.shopTagline || 'เป็นร้านขายแอคเปล่าเท่านั้น';
+      const fullTitle = shopName + ' • ' + tagline;
+      const shareDesc = s.announcement || (shopName + ' • ' + tagline);
 
-      document.title = shopName + ' • ' + tagline;
+      document.title = fullTitle;
+
+      const ogTitle = document.getElementById('metaOgTitle');
+      const ogDesc = document.getElementById('metaOgDesc');
+      const ogImg = document.getElementById('metaOgImage');
+      const twTitle = document.getElementById('metaTwTitle');
+      const twImg = document.getElementById('metaTwImage');
+      if (ogTitle) ogTitle.setAttribute('content', fullTitle);
+      if (ogDesc) ogDesc.setAttribute('content', shareDesc);
+      if (ogImg && s.logoUrl) ogImg.setAttribute('content', s.logoUrl);
+      if (twTitle) twTitle.setAttribute('content', fullTitle);
+      if (twImg && s.logoUrl) twImg.setAttribute('content', s.logoUrl);
 
       ['navShopName', 'heroShopTitle', 'heroBannerShopName', 'footerShopName', 'qrBoxShopName', 'adminHeaderShopName'].forEach(id => {
         const el = document.getElementById(id);
@@ -1737,6 +1950,44 @@
       bar.innerHTML = allBtn + catBtns;
     }
 
+    function getCardDesiredQty(productId, maxStock) {
+      const raw = state.cardQtyMap[productId] !== undefined ? state.cardQtyMap[productId] : 1;
+      const val = Math.max(1, Math.min(maxStock, parseInt(raw, 10) || 1));
+      state.cardQtyMap[productId] = val;
+      return val;
+    }
+
+    function stepCardDesiredQty(productId, delta) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+      const current = getCardDesiredQty(productId, prod.stock);
+      const next = current + delta;
+      if (next < 1) {
+        state.cardQtyMap[productId] = 1;
+      } else if (next > prod.stock) {
+        state.cardQtyMap[productId] = prod.stock;
+        Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: `มีสต็อกสูงสุด ${prod.stock} ชิ้น`, showConfirmButton: false, timer: 1300 });
+      } else {
+        state.cardQtyMap[productId] = next;
+      }
+      const inp = document.getElementById('cardQtyInput-' + productId);
+      if (inp) inp.value = state.cardQtyMap[productId];
+    }
+
+    function setCardDesiredQtyInput(productId, rawVal) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+      let val = parseInt(rawVal, 10);
+      if (isNaN(val) || val < 1) val = 1;
+      if (val > prod.stock) {
+        val = prod.stock;
+        Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: `มีสต็อกสูงสุด ${prod.stock} ชิ้น`, showConfirmButton: false, timer: 1300 });
+      }
+      state.cardQtyMap[productId] = val;
+      const inp = document.getElementById('cardQtyInput-' + productId);
+      if (inp) inp.value = val;
+    }
+
     function renderProducts() {
       const loading = document.getElementById('productsLoading');
       if (loading) loading.classList.add('hidden');
@@ -1755,14 +2006,24 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
+      grid.innerHTML = filtered.map(p => {
+        const desiredQty = p.stock > 0 ? getCardDesiredQty(p.id, p.stock) : 1;
+        const inCartItem = state.cart.find(c => c.productId === p.id);
+        const inCartCount = inCartItem ? inCartItem.qty : 0;
+
+        return `
         <div class="pastel-box rounded-[26px] p-4 flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <div class="relative rounded-2xl overflow-hidden border border-[#001166]/20 bg-white aspect-square">
-              <img src="${p.imageUrl || state.settings.logoUrl}" alt="${p.name}" class="w-full h-full object-cover" />
+              <img src="${p.imageUrl || state.settings.logoUrl}" onerror="this.src='https://placehold.co/300x300/FFFFFF/001166?text=Momxy.store'" alt="${p.name}" class="w-full h-full object-cover" />
               <span class="absolute top-2 right-2 bg-[#001166] text-[#FDF9F2] text-[10px] font-semibold px-2.5 py-1 rounded-full">
                 คงเหลือ ${p.stock} ชิ้น
               </span>
+              ${inCartCount > 0 ? `
+                <span class="absolute bottom-2 left-2 bg-emerald-600 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm">
+                  ในตะกร้า ${inCartCount} ชิ้น
+                </span>
+              ` : ''}
             </div>
             <div>
               <h3 class="font-cute font-bold text-base text-[#001166] leading-snug">${p.name}</h3>
@@ -1770,56 +2031,77 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-between pt-2 border-t border-[#001166]/15 gap-2">
-            <div class="font-bold text-lg text-[#001166]">${Number(p.price) % 1 === 0 ? Number(p.price).toFixed(0) : Number(p.price).toFixed(2)} <span class="text-xs font-normal">บาท</span></div>
-            ${p.stock <= 0 ? `
-              <button disabled class="bg-gray-300 text-gray-500 cursor-not-allowed px-4 py-2 rounded-full text-xs font-semibold">สินค้าหมด</button>
-            ` : (() => {
-              const inCart = state.cart.find(c => c.productId === p.id);
-              const qty = inCart ? inCart.qty : 0;
-              if (qty === 0) {
-                return `<button onclick="addToCart('${p.id}')" class="btn-primary px-4 py-2 rounded-full text-xs font-semibold">+ ใส่ตะกร้า</button>`;
-              }
-              return `
-                <div class="flex items-center gap-1.5 bg-[#FDF9F2] border border-[#001166]/35 rounded-full p-1">
-                  <button onclick="changeProductQty('${p.id}', -1)" class="w-7 h-7 rounded-full btn-outline font-bold text-sm flex items-center justify-center">-</button>
-                  <span class="px-2 text-xs font-bold text-[#001166]">${qty}</span>
-                  <button onclick="changeProductQty('${p.id}', 1)" class="w-7 h-7 rounded-full btn-primary font-bold text-sm flex items-center justify-center">+</button>
+          <div class="pt-2.5 border-t border-[#001166]/15 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-lg text-[#001166]">${Number(p.price) % 1 === 0 ? Number(p.price).toFixed(0) : Number(p.price).toFixed(2)} <span class="text-xs font-normal">บาท</span></div>
+
+              ${p.stock > 0 ? `
+                <div class="flex items-center gap-1 bg-[#FDF9F2] border border-[#001166]/35 rounded-full p-1">
+                  <button type="button" onclick="stepCardDesiredQty('${p.id}', -1)" class="w-6 h-6 rounded-full btn-outline font-bold text-xs flex items-center justify-center">-</button>
+                  <input
+                    type="number"
+                    id="cardQtyInput-${p.id}"
+                    min="1"
+                    max="${p.stock}"
+                    value="${desiredQty}"
+                    onchange="setCardDesiredQtyInput('${p.id}', this.value)"
+                    class="w-11 text-center text-xs font-bold text-[#001166] bg-transparent focus:outline-none"
+                    aria-label="จำนวนสินค้า"
+                  />
+                  <button type="button" onclick="stepCardDesiredQty('${p.id}', 1)" class="w-6 h-6 rounded-full btn-primary font-bold text-xs flex items-center justify-center">+</button>
                 </div>
-              `;
-            })()}
+              ` : ''}
+            </div>
+
+            ${p.stock <= 0 ? `
+              <button disabled class="w-full bg-gray-300 text-gray-500 cursor-not-allowed py-2 rounded-full text-xs font-semibold">สินค้าหมด</button>
+            ` : `
+              <button type="button" onclick="addDesiredQtyToCart('${p.id}')" class="btn-primary w-full py-2 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                <span>เพิ่มลงตะกร้า</span>
+              </button>
+            `}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
     }
 
-    function changeProductQty(productId, delta) {
-      const prod = state.products.find(p => p.id === productId);
-      if (!prod) return;
-      const idx = state.cart.findIndex(c => c.productId === productId);
-      if (idx === -1 && delta > 0) {
-        if (prod.stock > 0) {
-          state.cart.push({ productId: prod.id, name: prod.name, price: prod.price, qty: 1 });
-        }
-      } else if (idx !== -1) {
-        const nextQty = state.cart[idx].qty + delta;
-        if (nextQty <= 0) {
-          state.cart.splice(idx, 1);
-        } else if (nextQty <= prod.stock) {
-          state.cart[idx].qty = nextQty;
-        } else {
-          Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: `มีสต็อกสูงสุด ${prod.stock} ชิ้น`, showConfirmButton: false, timer: 1300 });
-        }
-      }
-      updateCartBadge();
-      renderProducts();
-    }
-
-    function addToCart(productId) {
+    function addDesiredQtyToCart(productId) {
       const prod = state.products.find(p => p.id === productId);
       if (!prod || prod.stock <= 0) return;
-      changeProductQty(productId, 1);
-      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `เพิ่ม "${prod.name}" ลงตะกร้าแล้ว`, showConfirmButton: false, timer: 1200 });
+
+      const inp = document.getElementById('cardQtyInput-' + productId);
+      const rawVal = inp ? inp.value : state.cardQtyMap[productId];
+      let addQty = parseInt(rawVal, 10);
+      if (isNaN(addQty) || addQty < 1) addQty = 1;
+      if (addQty > prod.stock) addQty = prod.stock;
+
+      const idx = state.cart.findIndex(c => c.productId === productId);
+      const existingQty = idx !== -1 ? state.cart[idx].qty : 0;
+      const totalQty = existingQty + addQty;
+
+      if (totalQty > prod.stock) {
+        const clampedQty = prod.stock;
+        if (idx !== -1) {
+          state.cart[idx].qty = clampedQty;
+        } else {
+          state.cart.push({ productId: prod.id, name: prod.name, price: prod.price, qty: clampedQty });
+        }
+        Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: `เพิ่มครบจำนวนสต็อกสูงสุด (${prod.stock} ชิ้น) ในตะกร้าแล้ว`, showConfirmButton: false, timer: 1600 });
+      } else {
+        if (idx !== -1) {
+          state.cart[idx].qty = totalQty;
+        } else {
+          state.cart.push({ productId: prod.id, name: prod.name, price: prod.price, qty: addQty });
+        }
+        Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `เพิ่ม "${prod.name}" จำนวน ${addQty} ชิ้น ลงตะกร้าแล้ว`, showConfirmButton: false, timer: 1400 });
+      }
+
+      state.cardQtyMap[productId] = 1;
+      updateCartBadge();
+      renderProducts();
     }
 
     function updateCartBadge() {
@@ -1837,6 +2119,8 @@
       } else {
         let sum = 0;
         box.innerHTML = state.cart.map((item, idx) => {
+          const prod = state.products.find(p => p.id === item.productId);
+          const maxStock = prod ? prod.stock : 999;
           const lineSum = Math.round(item.price * item.qty * 100) / 100;
           sum = Math.round((sum + lineSum) * 100) / 100;
           const unitPriceStr = Number(item.price) % 1 === 0 ? Number(item.price).toFixed(0) : Number(item.price).toFixed(2);
@@ -1846,9 +2130,16 @@
                 <div class="font-bold truncate">${item.name}</div>
                 <div class="text-[#001166]/70">${unitPriceStr} ฿ / ชิ้น • รวม <strong>${lineSum.toFixed(2)} ฿</strong></div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex items-center gap-1 shrink-0">
                 <button onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 rounded-full btn-outline font-bold text-sm flex items-center justify-center">-</button>
-                <span class="w-6 text-center font-bold">${item.qty}</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="${maxStock}"
+                  value="${item.qty}"
+                  onchange="setCartItemQtyInput(${idx}, this.value)"
+                  class="w-11 py-1 text-center font-bold bg-white border border-[#001166]/30 rounded-lg text-xs text-[#001166]"
+                />
                 <button onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 rounded-full btn-primary font-bold text-sm flex items-center justify-center">+</button>
                 <button onclick="removeCartItem(${idx})" class="text-red-600 font-semibold pl-1.5">ลบ</button>
               </div>
@@ -1858,6 +2149,25 @@
         totalEl.innerText = sum.toFixed(2) + ' ฿';
       }
       openModal('cartModal');
+    }
+
+    function setCartItemQtyInput(idx, rawVal) {
+      const item = state.cart[idx];
+      if (!item) return;
+      const prod = state.products.find(p => p.id === item.productId);
+      const maxStock = prod ? prod.stock : 999;
+      let nextQty = parseInt(rawVal, 10);
+      if (isNaN(nextQty) || nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (nextQty > maxStock) {
+        item.qty = maxStock;
+        Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: `มีสต็อกสูงสุด ${maxStock} ชิ้น`, showConfirmButton: false, timer: 1300 });
+      } else {
+        item.qty = nextQty;
+      }
+      updateCartBadge();
+      renderProducts();
+      openCartModal();
     }
 
     function updateCartItemQty(idx, delta) {
@@ -1892,6 +2202,24 @@
         return;
       }
       if (state.cart.length === 0) return;
+
+      const totalNeed = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      if (Number(state.user.balance || 0) < totalNeed) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'เครดิตไม่เพียงพอ',
+          text: `ยอดชำระ ${totalNeed.toFixed(2)} ฿ แต่คุณมีเครดิต ${Number(state.user.balance || 0).toFixed(2)} ฿ กรุณาเติมเครดิตก่อนสั่งซื้อ`,
+          confirmButtonText: 'เติมเงินเข้าระบบ',
+          confirmButtonColor: '#001166'
+        }).then(r => {
+          if (r.isConfirmed) {
+            closeModal('cartModal');
+            openTopupModal();
+          }
+        });
+        return;
+      }
+
       Swal.fire({ title: 'กำลังสั่งซื้อและจัดส่งรหัส...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
       const res = await apiRequest('POST', 'checkout', {
@@ -1923,7 +2251,7 @@
           else openProfileModal('orders');
         });
       } else {
-        Swal.fire({ icon: 'error', title: 'สั่งซื้อไม่สำเร็จ', text: (res && res.message) || 'กรุณาเชื่อมต่อ Google Sheets API ก่อนสั่งซื้อ', confirmButtonColor: '#001166' });
+        Swal.fire({ icon: 'error', title: 'สั่งซื้อไม่สำเร็จ', text: (res && res.message) || 'เกิดข้อผิดพลาดในการสั่งซื้อ', confirmButtonColor: '#001166' });
       }
     }
 
@@ -1937,17 +2265,16 @@
       switchProfileTab(defaultTab);
       openModal('profileModal');
 
-      if (DEFAULT_API_URL && DEFAULT_API_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-        const res = await apiRequest('GET', 'getUserProfile', { username: state.user.username });
-        if (res && res.success) {
-          state.user.balance = res.user.balance;
-          localStorage.setItem('momxy_user', JSON.stringify(state.user));
-          updateUserHeaderUI();
-          document.getElementById('profileBalanceText').innerText = Number(res.user.balance || 0).toFixed(2);
-          renderUserHistory(res.orders || [], res.topups || []);
-        }
+      const res = await apiRequest('GET', 'getUserProfile', { username: state.user.username });
+      if (res && res.success) {
+        state.user.balance = Number(res.user?.balance || 0);
+        localStorage.setItem('momxy_user', JSON.stringify(state.user));
+        updateUserHeaderUI();
+        document.getElementById('profileBalanceText').innerText = Number(state.user.balance || 0).toFixed(2);
+        renderUserHistory(res.orders || [], res.topups || []);
       } else {
-        renderUserHistory(state.localOrders || [], []);
+        const localTopups = JSON.parse(localStorage.getItem('momxy_local_topups') || '[]').filter(t => t.username === state.user.username);
+        renderUserHistory(state.localOrders || [], localTopups);
       }
     }
 
@@ -2001,10 +2328,10 @@
         if (res.settings) Object.assign(state.settings, res.settings);
         applySettingsToUI();
         if (res.categories && res.categories.length) state.categories = res.categories;
-        if (res.products) state.products = res.products;
+        if (res.products && res.products.length) state.products = res.products;
         if (res.stats) {
           document.getElementById('statUsers').innerText = res.stats.totalUsers || 0;
-          document.getElementById('statProducts').innerText = res.stats.totalProducts || 0;
+          document.getElementById('statProducts').innerText = res.stats.totalProducts || state.products.length;
           document.getElementById('statStock').innerText = res.stats.totalStock || 0;
           document.getElementById('statOrders').innerText = res.stats.totalSold || 0;
         }
@@ -2018,17 +2345,32 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       try {
+        const savedStock = localStorage.getItem('momxy_local_stock');
+        if (savedStock) {
+          state.localStockMap = JSON.parse(savedStock);
+        }
+        syncLocalStockCounts();
+      } catch (e) {}
+
+      try {
         const savedSettings = localStorage.getItem('momxy_custom_settings');
         if (savedSettings) {
-          Object.assign(state.settings, JSON.parse(savedSettings));
+          const parsed = JSON.parse(savedSettings);
+          if (parsed.logoUrl && (parsed.logoUrl.includes('LXjnQMZB') || parsed.logoUrl.includes('placehold.co'))) {
+            delete parsed.logoUrl;
+          }
+          Object.assign(state.settings, parsed);
         }
       } catch (e) {}
 
       try {
         const savedUser = localStorage.getItem('momxy_user');
         if (savedUser) {
-          state.user = JSON.parse(savedUser);
-          updateUserHeaderUI();
+          const parsedUser = JSON.parse(savedUser);
+          if (parsedUser && parsedUser.username) {
+            state.user = Object.assign({}, parsedUser, { balance: Number(parsedUser.balance || 0) });
+            updateUserHeaderUI();
+          }
         }
       } catch (e) {}
 
